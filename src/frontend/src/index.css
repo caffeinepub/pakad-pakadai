@@ -1,0 +1,134 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2")
+    format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit[wght].woff2") format("woff2");
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0.1 0.02 270;
+    --foreground: 0.95 0.01 270;
+    --card: 0.15 0.025 270;
+    --card-foreground: 0.95 0.01 270;
+    --popover: 0.13 0.025 270;
+    --popover-foreground: 0.95 0.01 270;
+    --primary: 0.88 0.22 130;
+    --primary-foreground: 0.1 0.02 130;
+    --secondary: 0.2 0.04 270;
+    --secondary-foreground: 0.9 0.01 270;
+    --muted: 0.18 0.03 270;
+    --muted-foreground: 0.55 0.05 270;
+    --accent: 0.78 0.18 195;
+    --accent-foreground: 0.1 0.02 195;
+    --destructive: 0.62 0.26 15;
+    --destructive-foreground: 0.98 0.005 15;
+    --border: 0.25 0.04 270;
+    --input: 0.2 0.03 270;
+    --ring: 0.88 0.22 130;
+    --radius: 0.75rem;
+    --chart-1: 0.88 0.22 130;
+    --chart-2: 0.78 0.18 195;
+    --chart-3: 0.75 0.22 60;
+    --chart-4: 0.62 0.26 15;
+    --chart-5: 0.72 0.2 310;
+    --sidebar: 0.12 0.025 270;
+    --sidebar-foreground: 0.9 0.01 270;
+    --sidebar-primary: 0.88 0.22 130;
+    --sidebar-primary-foreground: 0.1 0.02 130;
+    --sidebar-accent: 0.2 0.04 270;
+    --sidebar-accent-foreground: 0.9 0.01 270;
+    --sidebar-border: 0.25 0.04 270;
+    --sidebar-ring: 0.88 0.22 130;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+/* Neon glow utilities */
+.neon-green {
+  text-shadow: 0 0 10px oklch(0.88 0.22 130 / 0.8), 0 0 30px
+    oklch(0.88 0.22 130 / 0.4);
+}
+.neon-red {
+  text-shadow: 0 0 10px oklch(0.62 0.26 15 / 0.8), 0 0 30px
+    oklch(0.62 0.26 15 / 0.4);
+}
+.neon-cyan {
+  text-shadow: 0 0 10px oklch(0.78 0.18 195 / 0.8), 0 0 30px
+    oklch(0.78 0.18 195 / 0.4);
+}
+
+.game-title {
+  font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+}
+
+/* Star field background */
+.star-bg {
+  background-color: oklch(0.1 0.02 270);
+  background-image: radial-gradient(
+      1px 1px at 20% 30%,
+      oklch(0.9 0.01 270 / 0.4) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      1px 1px at 60% 70%,
+      oklch(0.9 0.01 270 / 0.3) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      1px 1px at 80% 20%,
+      oklch(0.9 0.01 270 / 0.35) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      1px 1px at 40% 60%,
+      oklch(0.9 0.01 270 / 0.25) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      2px 2px at 15% 80%,
+      oklch(0.88 0.22 130 / 0.2) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      2px 2px at 75% 45%,
+      oklch(0.78 0.18 195 / 0.2) 0%,
+      transparent 100%
+    );
+}
+
+/* Mobile D-pad button */
+.dpad-btn {
+  @apply w-12 h-12 flex items-center justify-center rounded-lg font-bold text-lg select-none cursor-pointer active:scale-95 transition-transform;
+  background: oklch(0.2 0.04 270);
+  border: 2px solid oklch(0.35 0.06 270);
+  color: oklch(0.85 0.05 270);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.dpad-btn:active,
+.dpad-btn.pressed {
+  background: oklch(0.3 0.08 270);
+  border-color: oklch(0.6 0.15 270);
+}
